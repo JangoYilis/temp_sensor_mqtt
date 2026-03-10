@@ -1,0 +1,80 @@
+# ==========================================
+# WIRING DIAGRAM
+# ESP32-C3 SuperMini + BME280 + HLK-PM01
+# ==========================================
+#
+#
+#   ┌─────────────────┐
+#   │   220V AC LINE  │
+#   │   (from lamp)   │
+#   └───────┬─────────┘
+#           │
+#     L ────┤
+#     N ────┤
+#           │
+#   ┌───────┴─────────┐
+#   │    HLK-PM01     │
+#   │   AC-DC 5V/3W   │
+#   │                 │
+#   │  AC IN:  L, N   │
+#   │  DC OUT: +5V,GND│
+#   └───┬────────┬────┘
+#       │+5V     │GND
+#       │        │
+#   ┌───┴────────┴────┐
+#   │  ESP32-C3       │
+#   │  SuperMini      │
+#   │                 │
+#   │  5V ←── +5V     │
+#   │  GND ←── GND    │
+#   │                 │
+#   │  GPIO8 (SDA) ───┼──── SDA (BME280)
+#   │  GPIO9 (SCL) ───┼──── SCL (BME280)
+#   │  3.3V ──────────┼──── VCC (BME280)
+#   │  GND ───────────┼──── GND (BME280)
+#   │                 │
+#   └─────────────────┘
+#
+#
+# ==========================================
+# CONNECTIONS TABLE
+# ==========================================
+#
+# HLK-PM01 → ESP32-C3 SuperMini
+# ─────────────────────────────
+# +5V      → 5V (VIN)
+# GND      → GND
+# AC L     → 220V Line (phase)
+# AC N     → 220V Neutral
+#
+# BME280 → ESP32-C3 SuperMini
+# ────────────────────────────
+# VCC    → 3.3V
+# GND    → GND
+# SDA    → GPIO8
+# SCL    → GPIO9
+#
+#
+# ==========================================
+# IMPORTANT NOTES
+# ==========================================
+#
+# 1. HLK-PM01 outputs 5V — connect to 5V/VIN pin, NOT 3.3V!
+# 2. BME280 powered from 3.3V pin of ESP32
+# 3. BME280 default I2C address: 0x76
+#    (some modules use 0x77 — check if not working)
+# 4. No pull-up resistors needed — BME280 module has them
+# 5. HLK-PM01 handles 220V AC — BE CAREFUL!
+#    Use proper insulation and enclosure!
+#
+# ==========================================
+# SAFETY WARNING
+# ==========================================
+#
+# HLK-PM01 works with 220V AC mains voltage!
+# - Disconnect power before wiring
+# - Use proper insulation
+# - Use a proper enclosure (3D print or project box)
+# - Keep away from water/moisture
+# - If unsure — consult an electrician
+#
