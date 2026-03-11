@@ -2,12 +2,14 @@
 #include "config.h"
 
 #include <string.h>
+#include <stdio.h>
 #include "freertos/FreeRTOS.h"
 #include "freertos/event_groups.h"
 #include "esp_wifi.h"
 #include "esp_event.h"
 #include "esp_log.h"
 #include "esp_timer.h"
+#include "esp_mac.h"
 #include "esp_system.h"
 #include "esp_random.h"
 
@@ -81,7 +83,13 @@ esp_err_t wifi_init_sta(const char *ssid, const char *password)
     ESP_ERROR_CHECK(esp_netif_init());
     ESP_ERROR_CHECK(esp_event_loop_create_default());
     esp_netif_t *sta = esp_netif_create_default_wifi_sta();
-    esp_netif_set_hostname(sta, DEVICE_NAME);
+    // Dynamic hostname from MAC
+    uint8_t mac[6];
+    char hostname[32];
+    esp_read_mac(mac, ESP_MAC_WIFI_STA);
+    snprintf(hostname, sizeof(hostname), "%s_%02x%02x%02x",
+             DEVICE_NAME_PREFIX, mac[3], mac[4], mac[5]);
+    esp_netif_set_hostname(sta, hostname);
 
     wifi_init_config_t cfg = WIFI_INIT_CONFIG_DEFAULT();
     ESP_ERROR_CHECK(esp_wifi_init(&cfg));
